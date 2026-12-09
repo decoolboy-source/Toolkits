@@ -1,0 +1,86 @@
+/* toolkits-theme.css — đưa AppThermoEngine về chuẩn giao diện chung nasa-ui v2.
+   Nạp SAU khối Tailwind (v4, đã biên dịch). Tailwind v4 dùng biến --color-* cho mọi lớp màu,
+   nên chỉ cần khai báo lại các biến đó bằng light-dark() là cả app đổi theo sáng/tối.
+   - Sáng/tối theo hệ điều hành hoặc menu ⋯ (khóa nasa-ui:theme, xem nasa-ui.js).
+   - Một màu chủ đạo xanh NASA: dải "emerald" cũ (màu nhấn của app) quy về xanh NASA.
+   - Font Be Vietnam Pro (BVP), chữ nhỏ nhất 13px, không IN HOA. */
+html:root{color-scheme:light dark}
+html:root[data-theme="light"]{color-scheme:light}
+html:root[data-theme="dark"]{color-scheme:dark}
+html:root{
+  --font-sans:"BVP","Segoe UI Variable Text","Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,Arial,sans-serif;
+  --font-mono:ui-monospace,"Cascadia Mono","SF Mono",Consolas,"Liberation Mono",monospace;
+
+  /* nền */
+  --color-panel-900:light-dark(#f5f6f8,#0f1215);
+  --color-panel-800:light-dark(#ffffff,#171b20);
+  --color-panel-700:light-dark(#f3f4f7,#1e2329);
+  /* chữ và viền (dải slate) */
+  --color-slate-100:light-dark(#111827,#e9edf1);
+  --color-slate-200:light-dark(#1f2937,#dde3e9);
+  --color-slate-300:light-dark(#3f4856,#c8d0d8);
+  --color-slate-400:light-dark(#5b6573,#9ba5b0);
+  --color-slate-500:light-dark(#6b7482,#858f9a);
+  --color-slate-600:light-dark(#9aa3ae,#5c6570);
+  --color-slate-700:light-dark(#d5d9df,#3c444e);
+  --color-slate-800:light-dark(#e3e6eb,#2a3038);
+  /* màu chủ đạo (thay emerald) */
+  --color-emerald-300:light-dark(#085a9b,#7cc4f7);
+  --color-emerald-400:light-dark(#0a6ebd,#5cb8f5);
+  --color-emerald-600:light-dark(#3a8fd0,#3a8fd0);
+  --color-emerald-700:light-dark(#0a6ebd,#2a7fc0);
+  --color-emerald-950:light-dark(#d4e9f9,#12283a);
+  /* thông tin */
+  --color-cyan-300:light-dark(#175d7a,#93d8f0);
+  --color-cyan-400:light-dark(#1b6f91,#4cc3e8);
+  --color-cyan-600:light-dark(#5aa9c6,#2b8fb8);
+  --color-cyan-700:light-dark(#2b8fb8,#1f6f91);
+  --color-cyan-800:light-dark(#b6d9ea,#1f4c63);
+  --color-cyan-900:light-dark(#b6d9ea,#1f4c63);
+  --color-cyan-950:light-dark(#dcedf6,#0e2230);
+  /* cảnh báo */
+  --color-amber-300:light-dark(#7a4800,#ffd38a);
+  --color-amber-400:light-dark(#8a5200,#f5b73a);
+  --color-amber-700:light-dark(#d98a0b,#8a6420);
+  --color-amber-800:light-dark(#f3cf8a,#6b5220);
+  --color-amber-900:light-dark(#f3cf8a,#6b5220);
+  --color-amber-950:light-dark(#fdeccb,#2a2110);
+  /* lỗi */
+  --color-red-300:light-dark(#9b2222,#ffb0b2);
+  --color-red-400:light-dark(#b42323,#ff6b70);
+  --color-red-700:light-dark(#f1b9b9,#6b2a2d);
+  --color-red-800:light-dark(#f1b9b9,#6b2a2d);
+  --color-red-950:light-dark(#fbe1e1,#2a1517);
+}
+html:root,html:root body{background:var(--color-panel-900)}
+html:root body{font-family:var(--font-sans);color:var(--color-slate-100)}
+html:root body *{text-transform:none !important}
+html:root ::selection{background:color-mix(in srgb,var(--color-emerald-400) 22%,transparent);color:inherit}
+html:root ::-webkit-scrollbar-thumb{background:var(--color-slate-700)}
+html:root ::-webkit-scrollbar-thumb:hover{background:var(--color-slate-600)}
+html:root .focus-ring:focus-visible{border-color:var(--color-emerald-400);box-shadow:0 0 0 3px color-mix(in srgb,var(--color-emerald-400) 18%,transparent)}
+html:root .panel{border-color:var(--color-slate-800);box-shadow:0 1px 2px light-dark(rgba(17,24,39,.05),transparent),0 4px 12px light-dark(rgba(17,24,39,.05),rgba(0,0,0,.3))}
+html:root .tab-active{color:var(--color-emerald-300);background:color-mix(in srgb,var(--color-emerald-400) 12%,transparent);border-color:var(--color-emerald-400)}
+/* nút đặc nền xanh: chữ trắng giữ nguyên */
+html:root .bg-emerald-700{color:#fff}
+/* cỡ chữ tối thiểu 13px */
+html:root .text-xs,html:root .text-\[10px\],html:root .text-\[11px\],html:root .text-\[10\.5px\],html:root .text-\[11\.5px\],html:root .text-\[12px\]{font-size:13px;line-height:1.4}
+html:root .nav-group{font-size:13px;letter-spacing:0}
+
+/* Ô icon app: màu nhóm "Tính toán" */
+.tk-app-icon{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:9px;background:#4f46e5;color:#fff;flex:none}
+.tk-app-icon svg{width:18px;height:18px}
+
+/* Menu ⋯ (popover) — cùng kiểu .ui-menu của nasa-ui.css */
+.ui-menu{position:fixed;inset:auto;top:calc(env(safe-area-inset-top) + 52px);right:12px;margin:0;padding:6px;min-width:250px;max-width:calc(100vw - 24px);background:var(--color-panel-800);color:var(--color-slate-100);border:1px solid var(--color-slate-800);border-radius:12px;box-shadow:0 4px 24px rgba(0,0,0,.18)}
+.ui-menu-label{padding:8px 10px 4px;font-size:13px;font-weight:600;color:var(--color-slate-400)}
+.ui-menu-item{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:0 10px;background:none;border:0;border-radius:8px;cursor:pointer;color:var(--color-slate-100);font:inherit;font-size:14px;text-align:left;text-decoration:none}
+.ui-menu-item:hover{background:var(--color-panel-700)}
+.ui-menu-item svg{width:18px;height:18px;flex:none}
+.ui-menu-item>svg:first-child{color:var(--color-slate-400)}
+.ui-menu-item .ui-menu-check{margin-left:auto;color:var(--color-emerald-400);visibility:hidden}
+.ui-menu-item[aria-checked="true"]{font-weight:600}
+.ui-menu-item[aria-checked="true"] .ui-menu-check{visibility:visible}
+.ui-menu-sep{height:1px;margin:6px 4px;background:var(--color-slate-800)}
+
+@media print{html:root{color-scheme:light !important}}

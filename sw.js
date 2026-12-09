@@ -2,7 +2,7 @@
 const CACHE_PREFIX = 'Toolkits-';
 // Tiền tố cũ của chính app này (trước khi đổi sang tên repo): vẫn dọn để không để lại cache rác.
 const LEGACY_CACHE_PREFIX = 'appthermoengine-';
-const CACHE_NAME = CACHE_PREFIX + 'v5';
+const CACHE_NAME = CACHE_PREFIX + 'v6';
 const APP_SHELL = [
   './AppThermoEngine.html',
   './manifest.webmanifest',
@@ -17,6 +17,15 @@ const APP_SHELL = [
   './vendor/fonts/JetBrainsMono-latin.woff2',
   './vendor/fonts/JetBrainsMono-latin-ext.woff2',
   './vendor/fonts/JetBrainsMono-vietnamese.woff2',
+  './assets/nasa-ui/fonts.css',
+  './assets/nasa-ui/toolkits-theme.css',
+  './assets/nasa-ui/nasa-ui.js',
+  './assets/nasa-ui/fonts/bvp-vi-400.woff2',
+  './assets/nasa-ui/fonts/bvp-vi-600.woff2',
+  './assets/nasa-ui/fonts/bvp-vi-700.woff2',
+  './assets/nasa-ui/fonts/bvp-latin-400.woff2',
+  './assets/nasa-ui/fonts/bvp-latin-600.woff2',
+  './assets/nasa-ui/fonts/bvp-latin-700.woff2',
 ];
 
 self.addEventListener('install', (event) => {

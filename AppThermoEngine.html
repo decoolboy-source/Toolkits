@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html class="dark" lang="vi">
+<html lang="vi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,11 +11,14 @@
 </style>
 <!-- Thư viện và font nhúng sẵn trong vendor/ (không gọi CDN khi chạy) — nguồn, phiên bản, giấy phép: vendor/README.md -->
 <link href="./vendor/fonts/fonts.css" rel="stylesheet">
+<link href="./assets/nasa-ui/fonts.css" rel="stylesheet">
+<link href="./assets/nasa-ui/toolkits-theme.css" rel="stylesheet">
+<script src="./assets/nasa-ui/nasa-ui.js"></script>
 <script src="./vendor/lucide.min.js"></script>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icons/icon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="./icons/icon-192.png">
-<meta name="theme-color" content="#0a0d16">
+<meta name="theme-color" content="#ffffff">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -328,7 +331,7 @@ window.__idbMigrateOnce = window.__idbMigrateOnce || function(oldName, newName){
       <button id="btnHamburger" class="focus-ring md:hidden p-2 rounded-lg border border-slate-700 mr-1">
         <i data-lucide="menu" width="18"></i>
       </button>
-      <i data-lucide="thermometer-snowflake" class="text-emerald-400 shrink-0" width="22"></i>
+      <span class="tk-app-icon"><i data-lucide="thermometer-snowflake" width="18"></i></span>
       <span class="font-semibold tracking-tight truncate">AppThermoEngine</span>
       <span class="hidden md:inline text-xs text-slate-500 font-mono ml-1">Module 1 · Lookup Engine</span>
     </div>
@@ -339,6 +342,15 @@ window.__idbMigrateOnce = window.__idbMigrateOnce || function(oldName, newName){
       <button id="btnCmdK" class="focus-ring hidden md:flex items-center gap-1.5 text-xs text-slate-400 border border-slate-700 rounded-lg px-2.5 py-1.5 hover:border-slate-600">
         <i data-lucide="search" width="14"></i><span>Ctrl+K</span>
       </button>
+      <button type="button" popovertarget="uiMenu" class="focus-ring flex items-center justify-center p-2 rounded-lg border border-slate-700 text-slate-400 hover:border-slate-600" aria-label="Menu" title="Menu"><i data-lucide="ellipsis-vertical" width="16"></i></button>
+    </div>
+    <div id="uiMenu" class="ui-menu" popover>
+      <div class="ui-menu-label" data-ui-t="menuTheme">Giao diện</div>
+      <button type="button" class="ui-menu-item" data-theme-set="auto"><i data-lucide="monitor"></i><span data-ui-t="themeAuto">Theo máy</span><i data-lucide="check" class="ui-menu-check"></i></button>
+      <button type="button" class="ui-menu-item" data-theme-set="light"><i data-lucide="sun"></i><span data-ui-t="themeLight">Sáng</span><i data-lucide="check" class="ui-menu-check"></i></button>
+      <button type="button" class="ui-menu-item" data-theme-set="dark"><i data-lucide="moon"></i><span data-ui-t="themeDark">Tối</span><i data-lucide="check" class="ui-menu-check"></i></button>
+      <div class="ui-menu-sep"></div>
+      <a class="ui-menu-item" href="/cong-cu/"><i data-lucide="external-link"></i><span data-ui-t="menuTools">Các công cụ khác</span></a>
     </div>
   </div>
 </header>

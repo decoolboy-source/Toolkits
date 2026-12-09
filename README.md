@@ -41,6 +41,12 @@ Khi sửa `AppThermoEngine.html`, tăng số phiên bản cache trong `sw.js` (`
 
 ## Lịch sử phiên bản
 
+### 2026-12-09 — bản cache `Toolkits-v6`
+
+- Giao diện theo chuẩn chung nasa-ui v2: sáng/tối theo hệ điều hành hoặc menu ⋯ (khóa `nasa-ui:theme` dùng chung), một màu chủ đạo xanh NASA, ô icon app màu nhóm Tính toán.
+- `assets/nasa-ui/toolkits-theme.css` khai báo lại biến `--color-*` của Tailwind v4 bằng `light-dark()`; font Be Vietnam Pro, chữ nhỏ nhất 13px.
+- Không đổi cách tính.
+
 ### 2026-11-27 — bản cache `Toolkits-v5`
 
 - Menu "Tính Toán" xếp theo chuyên ngành: Lạnh công nghiệp, HVAC & Nước, Cách nhiệt & Kho lạnh,
