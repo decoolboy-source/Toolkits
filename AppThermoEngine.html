@@ -328,7 +328,7 @@ window.__idbMigrateOnce = window.__idbMigrateOnce || function(oldName, newName){
 <header class="shrink-0 z-30 bg-panel-900/95 backdrop-blur border-b border-slate-800">
   <div class="flex items-center justify-between px-3 md:px-5 h-14">
     <div class="flex items-center gap-2 min-w-0">
-      <button id="btnHamburger" class="focus-ring md:hidden p-2 rounded-lg border border-slate-700 mr-1">
+      <button id="btnHamburger" class="focus-ring md:hidden p-2 rounded-lg border border-slate-700 mr-1" aria-label="Chọn công cụ tính" title="Chọn công cụ tính">
         <i data-lucide="menu" width="18"></i>
       </button>
       <span class="tk-app-icon"><i data-lucide="thermometer-snowflake" width="18"></i></span>
@@ -349,6 +349,10 @@ window.__idbMigrateOnce = window.__idbMigrateOnce || function(oldName, newName){
       <button type="button" class="ui-menu-item" data-theme-set="auto"><i data-lucide="monitor"></i><span data-ui-t="themeAuto">Theo máy</span><i data-lucide="check" class="ui-menu-check"></i></button>
       <button type="button" class="ui-menu-item" data-theme-set="light"><i data-lucide="sun"></i><span data-ui-t="themeLight">Sáng</span><i data-lucide="check" class="ui-menu-check"></i></button>
       <button type="button" class="ui-menu-item" data-theme-set="dark"><i data-lucide="moon"></i><span data-ui-t="themeDark">Tối</span><i data-lucide="check" class="ui-menu-check"></i></button>
+      <div class="ui-menu-sep"></div>
+      <button type="button" class="ui-menu-item" data-menu-tab="settings"><i data-lucide="settings"></i><span>Cài đặt</span></button>
+      <button type="button" class="ui-menu-item" data-menu-tab="ai"><i data-lucide="life-buoy"></i><span>Hỗ trợ nhanh</span></button>
+      <button type="button" class="ui-menu-item" data-menu-tab="about"><i data-lucide="info"></i><span>Giới thiệu</span></button>
       <div class="ui-menu-sep"></div>
       <a class="ui-menu-item" href="/cong-cu/"><i data-lucide="external-link"></i><span data-ui-t="menuTools">Các công cụ khác</span></a>
     </div>
@@ -373,11 +377,14 @@ window.__idbMigrateOnce = window.__idbMigrateOnce || function(oldName, newName){
   </main>
 </div>
 
+<!-- ============ THANH TAB DƯỚI (điện thoại) ============ -->
+<nav id="tabBarMobile" class="tk-bottom-bar md:hidden" aria-label="Điều hướng"></nav>
+
 <!-- ============ STATUS BAR ============ -->
 <div class="shrink-0 z-20 bg-panel-900 border-t border-slate-800 text-xs text-slate-400 px-3 md:px-5 py-1.5 flex items-center justify-between gap-3">
   <span id="statusText" class="flex items-center gap-1.5 shrink-0"><i data-lucide="circle-dot" width="12" class="text-emerald-400"></i> Ready</span>
   <span class="hidden md:inline text-slate-500 truncate text-center flex-1">Công cụ ước tính/tra cứu tham khảo — không thay thế tính toán, thẩm định hoặc bảng tra chính thức của nhà sản xuất/tiêu chuẩn.</span>
-  <span class="font-mono text-slate-600 shrink-0">Created by QuocDe · Ver 2606.23.01</span>
+  <span class="hidden md:inline font-mono text-slate-600 shrink-0">Created by QuocDe · Ver 2606.23.01</span>
 </div>
 
 <!-- ============ TOAST CONTAINER ============ -->
@@ -1636,12 +1643,13 @@ App.db = {
    ===================================================================== */
 App.ui = {
   TABS: [
-    { id:'calc',     icon:'calculator',     vi:'Tính Toán',        en:'Calculator' },
-    { id:'project',  icon:'folder-kanban',  vi:'Dự Án & DB',       en:'Projects & DB' },
-    { id:'settings', icon:'settings',       vi:'Cài Đặt',          en:'Settings' },
-    { id:'ai',       icon:'bot',            vi:'Trợ Lý AI',        en:'AI Assistant' },
-    { id:'about',    icon:'info',           vi:'Thông Tin',        en:'About' },
-    { id:'report',   icon:'file-down',      vi:'Xuất Báo Cáo',     en:'Report' }
+    // Tab chính (≤ 5, CHUAN_UI_UX 2.7); menu:true = mục nằm trong menu ⋯ thay vì thanh tab
+    { id:'calc',     icon:'calculator',     vi:'Tính toán',        en:'Calculation' },
+    { id:'project',  icon:'folder-kanban',  vi:'Dự án',            en:'Projects' },
+    { id:'report',   icon:'clipboard-list', vi:'Báo cáo',          en:'Report' },
+    { id:'settings', icon:'settings',       vi:'Cài đặt',          en:'Settings',   menu:true },
+    { id:'ai',       icon:'life-buoy',      vi:'Hỗ trợ nhanh',     en:'Quick help', menu:true },
+    { id:'about',    icon:'info',           vi:'Giới thiệu',       en:'About',      menu:true }
   ],
 
   // Công cụ của tab "Tính Toán", xếp theo chuyên ngành. `code` = mã module (M1-M8) dùng trong
@@ -1680,6 +1688,13 @@ App.ui = {
     document.getElementById('btnHamburger').addEventListener('click', ()=>{
       document.getElementById('mobileNavOverlay').classList.remove('hidden');
     });
+    document.addEventListener('click', (e)=>{
+      const it = e.target.closest && e.target.closest('[data-menu-tab]');
+      if(!it) return;
+      const m = document.getElementById('uiMenu');
+      if(m && m.hidePopover){ try{ m.hidePopover(); }catch(er){} }
+      this.showTab(it.dataset.menuTab);
+    });
     document.getElementById('mobileNavOverlay').addEventListener('click', (e)=>{
       if(e.target.id==='mobileNavOverlay') e.target.classList.add('hidden');
     });
@@ -1702,13 +1717,21 @@ App.ui = {
       + this.CALC_SUBS.filter(s=>s.group===g.id).map(mkSubBtn).join('')
       + this.CALC_LINKS.filter(l=>l.group===g.id).map(mkLink).join('');
     const calcTab = this.TABS[0];
-    const otherTabs = this.TABS.slice(1);
+    const otherTabs = this.TABS.slice(1).filter(t=>!t.menu);
     const html = mkBtn(calcTab, activeTab==='calc')
       + this.CALC_GROUPS.map(mkGroup).join('')
       + '<div class="border-t border-slate-800 my-2"></div>'
       + otherTabs.map(t=>mkBtn(t, activeTab===t.id)).join('');
     document.getElementById('tabNavDesktop').innerHTML = html;
     document.getElementById('tabNavMobile').innerHTML = html;
+    // Thanh tab dưới (điện thoại) + nhãn các mục trong menu ⋯
+    const bar = document.getElementById('tabBarMobile');
+    if(bar) bar.innerHTML = this.TABS.filter(t=>!t.menu).map(t=>`<button data-tab="${t.id}" class="nav-btn tk-bottom-tab${activeTab===t.id?' active':''}">
+      <i data-lucide="${t.icon}" width="22" height="22"></i><span>${App.state.lang==='vi'?t.vi:t.en}</span></button>`).join('');
+    document.querySelectorAll('[data-menu-tab]').forEach(el=>{
+      const t = this.TABS.find(x=>x.id===el.dataset.menuTab);
+      const sp = el.querySelector('span'); if(t && sp) sp.textContent = App.state.lang==='vi'?t.vi:t.en;
+    });
     document.querySelectorAll('.nav-btn').forEach(b=>b.addEventListener('click', ()=>this.showTab(b.dataset.tab)));
     document.querySelectorAll('.nav-subbtn').forEach(b=>b.addEventListener('click', ()=>{
       App.state.activeCalcSub = b.dataset.calcsub;
@@ -3642,7 +3665,7 @@ App.ui = {
   render_ai(){
     return `
     <div class="panel p-4 max-w-2xl flex flex-col h-[70vh]">
-      <h2 class="font-semibold mb-2 flex items-center gap-2"><i data-lucide="bot" width="16" class="text-cyan-400"></i> Trợ lý AI (offline)</h2>
+      <h2 class="font-semibold mb-2 flex items-center gap-2"><i data-lucide="life-buoy" width="16" class="text-cyan-400"></i> Hỗ trợ nhanh (offline)</h2>
       <div class="text-xs text-slate-400 mb-2">Trả lời offline các câu hỏi kỹ thuật cơ bản xoay quanh 8 module của công cụ này — không cần API key, không kết nối ra ngoài. Đánh giá tổng thể nhiều trạm sẽ có ở Hub tổng.</div>
       <div id="aiLog" class="flex-1 overflow-y-auto space-y-2 text-sm mb-2 border border-slate-800 rounded-lg p-3 bg-panel-700/40"></div>
       <div class="flex gap-2">
@@ -3695,8 +3718,8 @@ App.ui = {
         <details class="mb-2 border border-slate-800 rounded-lg" open>
           <summary class="cursor-pointer px-3 py-2 font-medium text-slate-200">Điều hướng</summary>
           <div class="px-3 pb-3 text-slate-400 space-y-1.5">
-            <p>• 6 mục lớn nằm ở <b>sidebar trái</b> (desktop) hoặc menu ☰ (mobile): Tính Toán, Dự Án & DB, Cài Đặt, Trợ Lý AI, Thông Tin, Xuất Báo Cáo.</p>
-            <p>• Trong "Tính Toán", 13 công cụ được xếp theo chuyên ngành: Lạnh công nghiệp, HVAC & Nước, Cách nhiệt & Kho lạnh, Điện, Kho vận, Tra cứu chung. Mã M1-M8 ở cuối mỗi dòng là mã module dùng trong Cài Đặt và Standards Hub.</p>
+            <p>• 3 tab chính: Tính toán, Dự án, Báo cáo — ở <b>sidebar trái</b> (máy tính) hoặc thanh dưới (điện thoại). Cài đặt, Hỗ trợ nhanh, Giới thiệu nằm trong menu ⋯ góc phải.</p>
+            <p>• Trong "Tính toán", 13 công cụ được xếp theo chuyên ngành: Lạnh công nghiệp, HVAC & Nước, Cách nhiệt & Kho lạnh, Điện, Kho vận, Tra cứu chung. Mã M1-M8 ở cuối mỗi dòng là mã module dùng trong Cài Đặt và Standards Hub.</p>
             <p>• Gõ <kbd class="font-mono bg-panel-700 px-1.5 py-0.5 rounded border border-slate-700">Ctrl+K</kbd> để mở Command Palette — tìm nhanh theo tên module, fluid, hoặc lệnh.</p>
           </div>
         </details>
@@ -3707,13 +3730,13 @@ App.ui = {
             <p>2. Nhập thông số — kết quả cập nhật real-time hoặc bấm "Tính" / <kbd class="font-mono bg-panel-700 px-1.5 py-0.5 rounded border border-slate-700">Ctrl+Enter</kbd>.</p>
             <p>3. Theo dõi mộc <b class="text-emerald-400">PASS</b>/<b class="text-red-400">lỗi</b> ở góc phải khung kết quả — hệ thống tự rà soát input bất thường (số âm, vượt giới hạn vật lý...).</p>
             <p>4. Bấm "Hiện công thức & nguồn tham chiếu" để xem minh bạch công thức + tiêu chuẩn đang áp dụng cho từng kết quả.</p>
-            <p>5. Sang tab "Xuất Báo Cáo" để in PDF hoặc xuất .csv kết quả, kèm thông tin Khách hàng/Dự án.</p>
+            <p>5. Sang tab "Báo cáo" để in PDF hoặc xuất .csv kết quả, kèm thông tin Khách hàng/Dự án.</p>
           </div>
         </details>
         <details class="mb-2 border border-slate-800 rounded-lg">
           <summary class="cursor-pointer px-3 py-2 font-medium text-slate-200">Quản lý Dự án & Dữ liệu</summary>
           <div class="px-3 pb-3 text-slate-400 space-y-1.5">
-            <p>• Tab "Dự Án & DB": tạo dự án mới lưu lại bộ input hiện tại (lưu trong IndexedDB của trình duyệt, riêng cho từng máy).</p>
+            <p>• Tab "Dự án": tạo dự án mới lưu lại bộ input hiện tại (lưu trong IndexedDB của trình duyệt, riêng cho từng máy).</p>
             <p>• Dầu nạp máy nén MYCOM đã chuyển sang app MYCOMselect (mục "Dầu nạp"), ghép sẵn với từng model chọn máy.</p>
             <p>• Xuất/Nhập toàn bộ dự án dạng <code class="font-mono">.json</code> để backup hoặc chuyển máy khác.</p>
           </div>
@@ -3721,7 +3744,7 @@ App.ui = {
         <details class="mb-2 border border-slate-800 rounded-lg">
           <summary class="cursor-pointer px-3 py-2 font-medium text-slate-200">Tuỳ chỉnh thông số kỹ thuật chuẩn</summary>
           <div class="px-3 pb-3 text-slate-400 space-y-1.5">
-            <p>• Tab "Cài Đặt" → mục "Thông số kỹ thuật chuẩn (M1-M7)": chỉnh trực tiếp k-value cách nhiệt, giới hạn vận tốc đường ống, điện trở suất, fill factor cáp... — thay đổi áp dụng ngay cho mọi tính toán sau đó.</p>
+            <p>• Menu ⋯ → "Cài đặt" → mục "Thông số kỹ thuật chuẩn (M1-M7)": chỉnh trực tiếp k-value cách nhiệt, giới hạn vận tốc đường ống, điện trở suất, fill factor cáp... — thay đổi áp dụng ngay cho mọi tính toán sau đó.</p>
             <p>• Nút "Khôi phục mặc định" trả toàn bộ thông số trên về giá trị gốc ban đầu.</p>
           </div>
         </details>
