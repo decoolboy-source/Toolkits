@@ -14,7 +14,7 @@ test.describe('PWA packaging', () => {
     const res = await request.get(manifestUrl);
     expect(res.ok()).toBeTruthy();
     const manifest = await res.json();
-    expect(manifest.name).toBe('AppThermoEngine');
+    expect(manifest.name).toBe('Tra cứu tính chất nhiệt động');
     expect(manifest.display).toBe('standalone');
     expect(manifest.icons.length).toBeGreaterThanOrEqual(2);
     for (const icon of manifest.icons) {

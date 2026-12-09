@@ -1,7 +1,7 @@
 {
   "id": "./AppThermoEngine.html",
-  "name": "AppThermoEngine",
-  "short_name": "ThermoEngine",
+  "name": "Tra cứu tính chất nhiệt động",
+  "short_name": "Tra cứu nhiệt",
   "description": "Thermodynamic Lookup Engine — bộ công cụ tra cứu & tính toán kỹ thuật lạnh/HVAC: tính chất môi chất, tải lạnh, cách nhiệt, điện, đường ống, psychrometric và nhiều module khác.",
   "start_url": "./AppThermoEngine.html",
   "scope": "./",
