@@ -49,7 +49,15 @@ jobs:
           cp AppThermoEngine.html manifest.webmanifest sw.js _site/
           cp -r icons _site/icons
           cp -r vendor _site/vendor
+          cp -r assets _site/assets
           printf '<!DOCTYPE html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=./AppThermoEngine.html"><a href="./AppThermoEngine.html">AppThermoEngine</a>' > _site/index.html
+      - name: Check every file the service worker precaches is staged
+        run: |
+          missing=0
+          for f in $(grep -o "'\./[^']*'" sw.js | tr -d "'"); do
+            [ -f "_site/$f" ] || { echo "Missing in _site: $f"; missing=1; }
+          done
+          exit $missing
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
