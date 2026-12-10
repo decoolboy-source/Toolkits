@@ -338,9 +338,6 @@ window.__idbMigrateOnce = window.__idbMigrateOnce || function(oldName, newName){
       <span class="hidden md:inline text-xs text-slate-500 font-mono ml-1">Module 1 · Lookup Engine</span>
     </div>
     <div class="flex items-center gap-2">
-      <button id="btnInstallApp" class="focus-ring hidden items-center gap-1.5 text-xs text-emerald-300 border border-emerald-700 rounded-lg px-2.5 py-1.5 hover:bg-emerald-950/30">
-        <i data-lucide="download" width="14"></i><span class="hidden md:inline">Cài đặt ứng dụng</span>
-      </button>
       <button id="btnCmdK" class="focus-ring hidden md:flex items-center gap-1.5 text-xs text-slate-400 border border-slate-700 rounded-lg px-2.5 py-1.5 hover:border-slate-600">
         <i data-lucide="search" width="14"></i><span>Ctrl+K</span>
       </button>
@@ -355,6 +352,7 @@ window.__idbMigrateOnce = window.__idbMigrateOnce || function(oldName, newName){
       <button type="button" class="ui-menu-item" data-menu-tab="settings"><i data-lucide="settings"></i><span>Cài đặt</span></button>
       <button type="button" class="ui-menu-item" data-menu-tab="ai"><i data-lucide="life-buoy"></i><span>Hỗ trợ nhanh</span></button>
       <button type="button" class="ui-menu-item" data-menu-tab="about"><i data-lucide="info"></i><span>Giới thiệu</span></button>
+      <button type="button" id="btnInstallApp" class="ui-menu-item" style="display:none"><i data-lucide="download"></i><span>Cài đặt ứng dụng</span></button>
       <div class="ui-menu-sep"></div>
       <a class="ui-menu-item" href="/cong-cu/"><i data-lucide="external-link"></i><span data-ui-t="menuTools">Các công cụ khác</span></a>
     </div>
@@ -705,7 +703,7 @@ App.data.standardsDB = [
   {
     domain:'HVAC & Indoor Climate', code:'QCVN 02:2022/BXD', title:'Số liệu tự nhiên dùng trong xây dựng — Phụ lục A',
     keyParameters:['Ttx — Nhiệt độ cao nhất TB tại tháng nóng nhất (°C)', 'Ttn — Nhiệt độ thấp nhất TB trong năm (°C)', 'RH — Độ ẩm tương đối TB tại tháng nóng nhất (%)'],
-    snippet:'Trích xuất từ Bảng A.3/A.4/A.10 của QCVN 02:2022/BXD, 1 trạm đại diện/tỉnh (56/63 tỉnh có đủ số liệu; 7 tỉnh thiếu/không có trạm trong nguồn gốc — app báo rõ). Dùng tự điền Ta/RH ở M2 và M6, vẫn sửa tay được. "Số liệu khí hậu tham chiếu theo QCVN 02:2022/BXD."',
+    snippet:'Trích xuất từ Bảng A.3/A.4/A.10 của QCVN 02:2022/BXD, 1 trạm đại diện/tỉnh (56/63 tỉnh có đủ số liệu; 7 tỉnh không có trạm riêng mượn trạm lân cận, có ghi chú khi chọn). Dùng tự điền Ta/RH ở M2 và M6, vẫn sửa tay được. "Số liệu khí hậu tham chiếu theo QCVN 02:2022/BXD."',
     usedIn:['M2','M6']
   }
 ];
@@ -1024,7 +1022,8 @@ App.data.velocityGuideline = {
 // Ttx = nhiệt độ cao nhất trung bình tại THÁNG NÓNG NHẤT trong năm (°C)
 // Ttn = nhiệt độ thấp nhất trung bình trong năm (°C, tháng lạnh nhất)
 // RH  = độ ẩm tương đối trung bình tại THÁNG NÓNG NHẤT (%)
-// ⚠️ "Số liệu khí hậu tham chiếu theo QCVN 02:2022/BXD." 56/63 tỉnh có đủ số liệu trực tiếp;
+// ⚠️ "Số liệu khí hậu tham chiếu theo QCVN 02:2022/BXD." 56/63 tỉnh có số liệu trực tiếp;
+// 7 tỉnh còn lại MƯỢN trạm lân cận (borrowedFrom), cùng cách mượn với CSHLCaculator (10/12/2026). Ghi chú cũ:
 // 3 tỉnh (Ninh Thuận/TP.HCM/Vĩnh Long) có toạ độ trạm nhưng THIẾU bảng trung bình tháng trong nguồn;
 // 4 tỉnh (Bắc Ninh/Bình Dương/Đồng Nai/Hậu Giang) không có trạm riêng trong Phụ lục A — note rõ trong từng dòng.
 App.data.climateVN = [
@@ -1084,13 +1083,13 @@ App.data.climateVN = [
   { province:'Kiên Giang', station:'Rạch Giá', Ttx:33.5, Ttn:22.4, RH:78.2, monthHot:4 },
   { province:'Bạc Liêu', station:'Bạc Liêu', Ttx:32.8, Ttn:22.5, RH:78.8, monthHot:4 },
   { province:'Cà Mau', station:'Cà Mau', Ttx:33.4, Ttn:22.7, RH:78.2, monthHot:4 },
-  { province:'Ninh Thuận', station:null, Ttx:null, Ttn:null, RH:null, monthHot:null, note:'Có toạ độ trạm Phan Rang (Phụ lục A.1) nhưng KHÔNG có số liệu trung bình tháng trong Bảng A.3/A.4/A.10 của QCVN 02:2022' },
-  { province:'TP. Hồ Chí Minh', station:null, Ttx:null, Ttn:null, RH:null, monthHot:null, note:'Có toạ độ trạm Tân Sơn Hoà (Phụ lục A.1) nhưng KHÔNG có số liệu trung bình tháng trong Bảng A.3/A.4/A.10 của QCVN 02:2022' },
-  { province:'Vĩnh Long', station:null, Ttx:null, Ttn:null, RH:null, monthHot:null, note:'Có toạ độ trạm (Phụ lục A.1) nhưng KHÔNG có số liệu trung bình tháng trong Bảng A.3/A.4/A.10 của QCVN 02:2022' },
-  { province:'Bắc Ninh', station:null, Ttx:null, Ttn:null, RH:null, monthHot:null, note:'Không có trong danh mục trạm khí tượng của QCVN 02:2022/BXD Phụ lục A — dùng số liệu tỉnh lân cận hoặc nhập tay.' },
-  { province:'Bình Dương', station:null, Ttx:null, Ttn:null, RH:null, monthHot:null, note:'Không có trong danh mục trạm khí tượng của QCVN 02:2022/BXD Phụ lục A — dùng số liệu tỉnh lân cận hoặc nhập tay.' },
-  { province:'Đồng Nai', station:null, Ttx:null, Ttn:null, RH:null, monthHot:null, note:'Không có trong danh mục trạm khí tượng của QCVN 02:2022/BXD Phụ lục A — dùng số liệu tỉnh lân cận hoặc nhập tay.' },
-  { province:'Hậu Giang', station:null, Ttx:null, Ttn:null, RH:null, monthHot:null, note:'Không có trong danh mục trạm khí tượng của QCVN 02:2022/BXD Phụ lục A — dùng số liệu tỉnh lân cận hoặc nhập tay.' }
+  { province:'Ninh Thuận', station:'Nha Trang', Ttx:32.7, Ttn:21.4, RH:77.2, monthHot:6, borrowedFrom:'Khánh Hoà', note:'Mượn số liệu trạm Nha Trang (Khánh Hoà): QCVN 02:2022/BXD không có số liệu riêng cho Ninh Thuận; Nha Trang giáp Ninh Thuận, ven biển Nam Trung Bộ. Cùng trạm mượn với app Tải lạnh kho (CSHL).' },
+  { province:'TP. Hồ Chí Minh', station:'Vũng Tàu', Ttx:32.4, Ttn:23.1, RH:79.1, monthHot:5, borrowedFrom:'Bà Rịa - Vũng Tàu', note:'Mượn số liệu trạm Vũng Tàu (Bà Rịa - Vũng Tàu): QCVN 02:2022/BXD không có số liệu riêng cho TP. Hồ Chí Minh; Vũng Tàu cách TP.HCM ~95 km, cùng vùng Đông Nam Bộ. Cùng trạm mượn với app Tải lạnh kho (CSHL).' },
+  { province:'Vĩnh Long', station:'Càng Long', Ttx:33.5, Ttn:22.6, RH:79.9, monthHot:4, borrowedFrom:'Trà Vinh', note:'Mượn số liệu trạm Càng Long (Trà Vinh): QCVN 02:2022/BXD không có số liệu riêng cho Vĩnh Long; Càng Long (Trà Vinh) giáp Vĩnh Long, cùng vùng ĐBSCL. Cùng trạm mượn với app Tải lạnh kho (CSHL).' },
+  { province:'Bắc Ninh', station:'Bắc Giang', Ttx:32.8, Ttn:13.6, RH:82.3, monthHot:6, borrowedFrom:'Bắc Giang', note:'Mượn số liệu trạm Bắc Giang (Bắc Giang): QCVN 02:2022/BXD không có số liệu riêng cho Bắc Ninh; giáp Bắc Ninh, cùng vùng Đồng bằng Bắc Bộ. Cùng trạm mượn với app Tải lạnh kho (CSHL).' },
+  { province:'Bình Dương', station:'Vũng Tàu', Ttx:32.4, Ttn:23.1, RH:79.1, monthHot:5, borrowedFrom:'Bà Rịa - Vũng Tàu', note:'Mượn số liệu trạm Vũng Tàu (Bà Rịa - Vũng Tàu): QCVN 02:2022/BXD không có số liệu riêng cho Bình Dương; cùng vùng Đông Nam Bộ, không có trạm gần hơn trong QCVN. Cùng trạm mượn với app Tải lạnh kho (CSHL).' },
+  { province:'Đồng Nai', station:'Vũng Tàu', Ttx:32.4, Ttn:23.1, RH:79.1, monthHot:5, borrowedFrom:'Bà Rịa - Vũng Tàu', note:'Mượn số liệu trạm Vũng Tàu (Bà Rịa - Vũng Tàu): QCVN 02:2022/BXD không có số liệu riêng cho Đồng Nai; giáp Đồng Nai, cùng vùng Đông Nam Bộ. Cùng trạm mượn với app Tải lạnh kho (CSHL).' },
+  { province:'Hậu Giang', station:'Cần Thơ', Ttx:33.9, Ttn:22.3, RH:78.2, monthHot:4, borrowedFrom:'Cần Thơ', note:'Mượn số liệu trạm Cần Thơ (Cần Thơ): QCVN 02:2022/BXD không có số liệu riêng cho Hậu Giang; giáp Hậu Giang, cùng vùng ĐBSCL. Cùng trạm mượn với app Tải lạnh kho (CSHL).' }
 ];
 
 
@@ -1703,6 +1702,10 @@ App.ui = {
     this.icons();
   },
 
+  navOpenGroups(){
+    try{ return new Set(JSON.parse(localStorage.getItem('tk-nav-groups')||'[]')); }catch(e){ return new Set(); }
+  },
+
   renderNav(){
     const activeTab = App.state.activeTab, activeSub = App.state.activeCalcSub;
     const mkBtn = (t, active)=>`<button data-tab="${t.id}" class="nav-btn focus-ring flex items-center gap-2 text-sm w-full px-3 py-2 rounded-lg border ${active?'border-emerald-600 bg-emerald-950/40 text-emerald-300':'border-transparent hover:border-slate-700'} transition text-left">
@@ -1714,29 +1717,45 @@ App.ui = {
     };
     const mkLink = (l)=>`<a href="${l.href}" target="_blank" rel="noopener" class="nav-extlink focus-ring flex items-center gap-2 text-xs w-full pl-8 pr-2 py-1.5 rounded-lg border border-transparent text-slate-400 hover:border-slate-700 hover:text-slate-300 transition" title="Mở app ${l.app}">
         <i data-lucide="${l.icon}" width="13" class="shrink-0"></i><span class="truncate flex-1">${l.vi}</span><i data-lucide="external-link" width="11" class="shrink-0 text-slate-600"></i></a>`;
-    const mkGroup = (g)=>`<div class="nav-group">
-        <i data-lucide="${g.icon}" width="11" class="shrink-0"></i>${g.vi}</div>`
-      + this.CALC_SUBS.filter(s=>s.group===g.id).map(mkSubBtn).join('')
-      + this.CALC_LINKS.filter(l=>l.group===g.id).map(mkLink).join('');
-    const calcTab = this.TABS[0];
-    const otherTabs = this.TABS.slice(1).filter(t=>!t.menu);
-    const html = mkBtn(calcTab, activeTab==='calc')
+    // Nhóm chuyên ngành gấp/mở được; nhóm chứa công cụ đang mở luôn mở. Trạng thái lưu localStorage.
+    const openSet = this.navOpenGroups();
+    const activeGroup = (this.CALC_SUBS.find(s=>s.id===activeSub)||{}).group;
+    const mkGroup = (g)=>{
+      const open = openSet.has(g.id) || (g.id===activeGroup && !this._navClosedActive);
+      return `<button type="button" data-navgroup="${g.id}" aria-expanded="${open}" class="nav-group focus-ring">
+        <i data-lucide="${g.icon}" width="11" class="shrink-0"></i><span class="flex-1 text-left">${g.vi}</span><i data-lucide="chevron-down" width="13" class="nav-group-chev shrink-0"></i></button>`
+      + (open ? this.CALC_SUBS.filter(s=>s.group===g.id).map(mkSubBtn).join('')
+              + this.CALC_LINKS.filter(l=>l.group===g.id).map(mkLink).join('') : '');
+    };
+    const tab = (id)=>this.TABS.find(t=>t.id===id);
+    // Thứ tự chung các app: Dự án · Tính toán · Báo cáo
+    const barTabs = ['project','calc','report'].map(tab).filter(Boolean);
+    const html = mkBtn(tab('project'), activeTab==='project')
+      + mkBtn(tab('calc'), activeTab==='calc')
       + this.CALC_GROUPS.map(mkGroup).join('')
       + '<div class="border-t border-slate-800 my-2"></div>'
-      + otherTabs.map(t=>mkBtn(t, activeTab===t.id)).join('');
+      + barTabs.filter(t=>t.id!=='project' && t.id!=='calc').map(t=>mkBtn(t, activeTab===t.id)).join('');
     document.getElementById('tabNavDesktop').innerHTML = html;
     document.getElementById('tabNavMobile').innerHTML = html;
     // Thanh tab dưới (điện thoại) + nhãn các mục trong menu ⋯
     const bar = document.getElementById('tabBarMobile');
-    if(bar) bar.innerHTML = this.TABS.filter(t=>!t.menu).map(t=>`<button data-tab="${t.id}" class="nav-btn tk-bottom-tab${activeTab===t.id?' active':''}">
+    if(bar) bar.innerHTML = barTabs.map(t=>`<button data-tab="${t.id}" class="nav-btn tk-bottom-tab${activeTab===t.id?' active':''}">
       <i data-lucide="${t.icon}" width="22" height="22"></i><span>${App.state.lang==='vi'?t.vi:t.en}</span></button>`).join('');
     document.querySelectorAll('[data-menu-tab]').forEach(el=>{
       const t = this.TABS.find(x=>x.id===el.dataset.menuTab);
       const sp = el.querySelector('span'); if(t && sp) sp.textContent = App.state.lang==='vi'?t.vi:t.en;
     });
     document.querySelectorAll('.nav-btn').forEach(b=>b.addEventListener('click', ()=>this.showTab(b.dataset.tab)));
+    document.querySelectorAll('[data-navgroup]').forEach(b=>b.addEventListener('click', ()=>{
+      const set = this.navOpenGroups(), id = b.dataset.navgroup;
+      if(b.getAttribute('aria-expanded')==='true'){ set.delete(id); if(id===activeGroup) this._navClosedActive = true; }
+      else set.add(id);
+      try{ localStorage.setItem('tk-nav-groups', JSON.stringify([...set])); }catch(e){}
+      this.renderNav(); this.icons();
+    }));
     document.querySelectorAll('.nav-subbtn').forEach(b=>b.addEventListener('click', ()=>{
       App.state.activeCalcSub = b.dataset.calcsub;
+      this._navClosedActive = false;
       this.showTab('calc');
     }));
   },
@@ -3779,7 +3798,7 @@ App.ui = {
         <ul class="list-disc pl-5 space-y-1 text-slate-400">
           <li>Tính chất môi chất lạnh mặc định tra từ <b>bảng bão hòa CoolProp nhúng sẵn</b> (bước 2 K, sai số nội suy &lt;0,5%). Ngoài phạm vi bảng app mới dùng correlation xấp xỉ (sai số có thể &gt;10%) và báo rõ. Không thay thế bảng tra nhà sản xuất khi nghiệm thu.</li>
           <li>Giá trị blend refrigerant (R404A/R410A/R507A/R449A/R407C/R508B) là pseudo-property xấp xỉ.</li>
-          <li><b>Bảng khí hậu 63 tỉnh thành (QCVN 02:2022/BXD)</b> đã tích hợp ở M2 (Cách nhiệt) và M6 (Psychrometric) — chọn tỉnh để tự điền Ta/RH (vẫn sửa tay được). 56/63 tỉnh có đủ số liệu trực tiếp từ Bảng A.3/A.4/A.10; 7 tỉnh (Ninh Thuận, TP.HCM, Vĩnh Long, Bắc Ninh, Bình Dương, Đồng Nai, Hậu Giang) thiếu số liệu trong nguồn gốc — app báo rõ, không tự suy diễn.</li>
+          <li><b>Bảng khí hậu 63 tỉnh thành (QCVN 02:2022/BXD)</b> đã tích hợp ở M2 (Cách nhiệt) và M6 (Psychrometric) — chọn tỉnh để tự điền Ta/RH (vẫn sửa tay được). 56/63 tỉnh có đủ số liệu trực tiếp từ Bảng A.3/A.4/A.10; 7 tỉnh (Ninh Thuận, TP.HCM, Vĩnh Long, Bắc Ninh, Bình Dương, Đồng Nai, Hậu Giang) không có số liệu riêng trong QCVN nên mượn trạm lân cận (cùng cách mượn với app Tải lạnh kho), có ghi chú khi chọn.</li>
           <li>Mọi khoảng vận tốc/giới hạn kỹ thuật trong app là <b>guideline tham khảo</b> — cần đối chiếu tiêu chuẩn ngành cụ thể trước khi dùng cho hồ sơ thiết kế chính thức.</li>
         </ul>
       </div>
@@ -4042,25 +4061,26 @@ return App;
   window.addEventListener('beforeinstallprompt', function(e){
     e.preventDefault();
     deferredPrompt = e;
-    if(btn){ btn.classList.remove('hidden'); btn.classList.add('flex'); }
+    if(btn) btn.style.display = '';
   });
 
   if(btn) btn.addEventListener('click', function(){
     if(!deferredPrompt) return;
+    var m = document.getElementById('uiMenu');
+    if(m && m.hidePopover){ try{ m.hidePopover(); }catch(er){} }
     deferredPrompt.prompt();
     deferredPrompt.userChoice.finally(function(){
       deferredPrompt = null;
-      btn.classList.add('hidden');
-      btn.classList.remove('flex');
+      btn.style.display = 'none';
     });
   });
 
   window.addEventListener('appinstalled', function(){
-    if(btn){ btn.classList.add('hidden'); btn.classList.remove('flex'); }
+    if(btn) btn.style.display = 'none';
   });
 
   var isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
-  if(isStandalone && btn) btn.classList.add('hidden');
+  if(isStandalone && btn) btn.style.display = 'none';
 
   if('serviceWorker' in navigator && (location.protocol === 'https:' || location.protocol === 'http:')){
     window.addEventListener('load', function(){
