@@ -384,7 +384,7 @@ window.__idbMigrateOnce = window.__idbMigrateOnce || function(oldName, newName){
 <div class="shrink-0 z-20 bg-panel-900 border-t border-slate-800 text-xs text-slate-400 px-3 md:px-5 py-1.5 hidden md:flex items-center justify-between gap-3">
   <span id="statusText" class="flex items-center gap-1.5 shrink-0"><i data-lucide="circle-dot" width="12" class="text-emerald-400"></i> Ready</span>
   <span class="hidden md:inline text-slate-500 truncate text-center flex-1">Công cụ ước tính/tra cứu tham khảo — không thay thế tính toán, thẩm định hoặc bảng tra chính thức của nhà sản xuất/tiêu chuẩn.</span>
-  <span class="hidden md:inline font-mono text-slate-600 shrink-0">Created by QuocDe · Ver 2606.23.01</span>
+  <span class="hidden md:inline font-mono text-slate-600 shrink-0">Created by QuocDe · Ver 1.0.0</span>
 </div>
 
 <!-- ============ TOAST CONTAINER ============ -->
@@ -3802,7 +3802,7 @@ App.ui = {
           <li>Mọi khoảng vận tốc/giới hạn kỹ thuật trong app là <b>guideline tham khảo</b> — cần đối chiếu tiêu chuẩn ngành cụ thể trước khi dùng cho hồ sơ thiết kế chính thức.</li>
         </ul>
       </div>
-      <p class="text-xs text-slate-500 px-1">Created by QuocDe · Ver 2606.23.01</p>
+      <p class="text-xs text-slate-500 px-1">Created by QuocDe · Ver 1.0.0</p>
     </div>`;
   },
 
@@ -3900,7 +3900,7 @@ App.report = {
       <table><tr><th>Thông số</th><th>Giá trị</th></tr>
       ${Object.entries(r).filter(([k])=>typeof r[k]!=='object').map(([k,v])=>`<tr><td>${this.humanizeKey(k)}</td><td>${typeof v==='number'?v.toFixed(3):v}</td></tr>`).join('')}
       </table>
-      <p style="font-size:11px;color:#666;margin-top:20px">Created by QuocDe · Ver 2606.23.01</p>
+      <p style="font-size:11px;color:#666;margin-top:20px">Created by QuocDe · Ver 1.0.0</p>
       </body></html>`);
   },
   exportCsv(){
