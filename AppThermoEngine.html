@@ -614,7 +614,7 @@ App.data.standardsDB = [
   {
     domain:'Refrigeration & Heat Pumps', code:'Lee-Kesler (1975)', title:'Generalized correlation for vapor pressure',
     keyParameters:['Psat(T) qua Tc, Pc, ω (acentric factor)'],
-    snippet:'Phương trình tổng quát hoá tính áp suất hơi bão hòa từ hằng số tới hạn — chỉ dùng DỰ PHÒNG khi điều kiện nằm ngoài bảng bão hòa CoolProp nhúng sẵn.',
+    snippet:'Phương trình tổng quát hóa tính áp suất hơi bão hòa từ hằng số tới hạn — chỉ dùng DỰ PHÒNG khi điều kiện nằm ngoài bảng bão hòa CoolProp nhúng sẵn.',
     usedIn:['M1','M7']
   },
   {
@@ -1020,8 +1020,8 @@ App.data.velocityGuideline = {
 // CHƯA có CSV vật tư thật. Đệ nên cập nhật theo catalogue thực tế khi có.
 // Khí hậu 63 tỉnh — lấy từ file dùng chung assets/climate-vn.js (QCVN 02:2022/BXD Phụ lục A + TCVN 5687:2010 Phụ lục B).
 // Ttx = nhiệt độ cao nhất TB tháng nóng nhất (Bảng A.3), RH = độ ẩm TB tháng đó (Bảng A.10) — dùng ở M2 Cách nhiệt
-//   (kiểm tra đọng sương: lấy độ ẩm tháng nóng ẩm, an toàn hơn độ ẩm đồng thời của thông số điều hoà).
-// Tdes/RHdes/Twb = thông số ngoài trời thiết kế điều hoà cấp II (m = 150 h/năm) TCVN 5687:2010 — dùng ở M6 Psychrometric.
+//   (kiểm tra đọng sương: lấy độ ẩm tháng nóng ẩm, an toàn hơn độ ẩm đồng thời của thông số điều hòa).
+// Tdes/RHdes/Twb = thông số ngoài trời thiết kế điều hòa cấp II (m = 150 h/năm) TCVN 5687:2010 — dùng ở M6 Psychrometric.
 App.data.climateVN = (window.CLIMATE_VN ? window.CLIMATE_VN.PROVINCES : []).map(function(p){
   var d = window.CLIMATE_VN.design(p.province, 'II');
   return { province:p.province, station:p.station, Ttx:p.Ttx, RH:p.rhHot, monthHot:p.monthHot, Tdes:d.t, RHdes:d.rh, Twb:d.twb, tcvnRef:d.ref,
@@ -1128,7 +1128,7 @@ App.data.palletPresets = {
   Euro:    { label:'Euro Pallet (1200×800mm)', l:1200, w:800 },
   Standard:{ label:'Standard Pallet (1200×1000mm)', l:1200, w:1000 },
   Square:  { label:'Square Pallet (1100×1100mm)', l:1100, w:1100 },
-  Custom:  { label:'Tuỳ chỉnh', l:null, w:null }
+  Custom:  { label:'Tùy chỉnh', l:null, w:null }
 };
 
 App.calc.pallet = {
@@ -1398,11 +1398,11 @@ App.calc.pipe = {
     });
     const recommended = table.find(p=>p.ok) || table.find(p=>p.v<=vMax) || table[table.length-1];
     return { table, recommended, Q_m3s:Q, material: mat.label,
-      formula:`v = Q/A ; A = π·ID²/4 ; ID theo ${mat.label} — chọn DN nhỏ nhất thoả vMin≤v≤vMax. ⚠️ Khoảng vận tốc là guideline chung, cần đối chiếu IIAR/ASHRAE Refrigeration Handbook Ch.2 cho thiết kế chính thức (đặc biệt đường hút/xả NH3 công nghiệp).` };
+      formula:`v = Q/A ; A = π·ID²/4 ; ID theo ${mat.label} — chọn DN nhỏ nhất thỏa vMin≤v≤vMax. ⚠️ Khoảng vận tốc là guideline chung, cần đối chiếu IIAR/ASHRAE Refrigeration Handbook Ch.2 cho thiết kế chính thức (đặc biệt đường hút/xả NH3 công nghiệp).` };
   },
 
   // Ống gió CHỮ NHẬT — height cố định (thường giới hạn bởi trần/không gian lắp đặt), tìm width
-  // tối thiểu theo bước tiêu chuẩn 50mm (thực hành chế tạo tôn tráng kẽm phổ biến) để thoả vMax.
+  // tối thiểu theo bước tiêu chuẩn 50mm (thực hành chế tạo tôn tráng kẽm phổ biến) để thỏa vMax.
   // Đường kính tương đương De: phương trình Huebscher (ASHRAE Fundamentals/SMACNA Duct Design)
   // — dùng để so sánh tổn thất ma sát với ống tròn cùng lưu lượng, KHÔNG dùng để chọn cỡ ống tròn thay thế trực tiếp.
   sizeRectDuct(flow_m3h, vMin, vMax, heightMm){
@@ -1813,7 +1813,7 @@ App.ui = {
             <input id="clTr" type="number" step="0.1" value="${c.Treturn}" class="num-input focus-ring w-full mt-1 bg-panel-700 border border-slate-700 rounded-lg px-3 py-2 text-sm text-right">
           </div>
           <button id="btnCalcLoad" class="focus-ring w-full bg-emerald-700 hover:bg-emerald-600 text-white text-sm font-medium py-2.5 rounded-lg flex items-center justify-center gap-2 mt-2">
-            <i data-lucide="play" width="15"></i> Tính công suất lạnh (Ctrl+Enter)
+            <i data-lucide="play" width="15"></i> Tính năng suất lạnh (Ctrl+Enter)
           </button>
         </div>
       </div>
@@ -2273,7 +2273,7 @@ App.ui = {
         <h2 class="font-semibold flex items-center gap-2 mb-3"><i data-lucide="wind" width="16" class="text-cyan-400"></i> Psychrometric Calculator</h2>
         <div class="text-xs text-cyan-300/90 bg-cyan-950/30 border border-cyan-800 rounded-lg px-3 py-2 mb-3 flex items-start gap-1.5">
           <i data-lucide="check-circle-2" width="13" class="mt-0.5 shrink-0"></i>
-          <span>Dùng công thức ASHRAE Hyland-Wexler (chính xác cả vùng dưới 0°C) thay Magnus-Tetens. Chọn tỉnh: Tdb/RH = thông số ngoài trời điều hoà cấp II (m = 150 h/năm) theo TCVN 5687:2010 Phụ lục B.</span>
+          <span>Dùng công thức ASHRAE Hyland-Wexler (chính xác cả vùng dưới 0°C) thay Magnus-Tetens. Chọn tỉnh: Tdb/RH = thông số ngoài trời điều hòa cấp II (m = 150 h/năm) theo TCVN 5687:2010 Phụ lục B.</span>
         </div>
         <div class="space-y-3">
           <div>
@@ -2382,7 +2382,7 @@ App.ui = {
             <div><label class="text-xs text-slate-400">Tint (°C)</label><input id="apTint" type="number" step="0.5" value="${a.Tint}" class="num-input focus-ring w-full mt-1 bg-panel-700 border border-slate-700 rounded-lg px-2 py-2 text-sm text-right"></div>
           </div>
           <div id="apQWrap" class="${cat.flowMode==='manual'?'hidden':''}">
-            <label class="text-xs text-slate-400 flex justify-between">Công suất lạnh Q <span class="font-mono text-slate-500">kW</span></label>
+            <label class="text-xs text-slate-400 flex justify-between">Năng suất lạnh Q <span class="font-mono text-slate-500">kW</span></label>
             <input id="apQ" type="number" step="1" value="${a.Q}" class="num-input focus-ring w-full mt-1 bg-panel-700 border border-slate-700 rounded-lg px-3 py-2 text-sm text-right">
           </div>
           <div id="apNWrap" class="${cat.flowMode!=='overfeed'?'hidden':''}">
@@ -2769,7 +2769,7 @@ App.ui = {
         <div class="num-input text-lg text-slate-100 mt-0.5">${val}<span class="text-xs text-slate-500 ml-1">${unit}</span></div>
       </div>`;
     if(tMin_m === null){
-      grid.innerHTML = card('Điểm sương Tđ', Td.toFixed(1), '°C') + `<div class="col-span-2 text-sm text-red-300 flex items-center">Không tìm được độ dày khả thi (≤500mm) thoả điều kiện — kiểm tra lại h₀/k/Ta.</div>`;
+      grid.innerHTML = card('Điểm sương Tđ', Td.toFixed(1), '°C') + `<div class="col-span-2 text-sm text-red-300 flex items-center">Không tìm được độ dày khả thi (≤500mm) thỏa điều kiện — kiểm tra lại h₀/k/Ta.</div>`;
       App.state.insulationResult = { Td_C: Td, geometry: ins.geometry, formula:'Không hội tụ' };
       return;
     }
@@ -3158,7 +3158,7 @@ App.ui = {
     if(a.L<=0){ checks.push('Chiều dài tương đương phải > 0'); pass=false; }
     if((a.Te+273.15) >= f.Tc || (a.Tc+273.15) >= f.Tc){ checks.push('Te/Tc vượt quá Tc của refrigerant — không hợp lệ'); pass=false; }
     if(cat.flowMode==='manual' && a.mdotManual<=0){ checks.push('ṁ nhập tay phải > 0'); pass=false; }
-    if(cat.flowMode!=='manual' && a.Q<=0){ checks.push('Công suất lạnh Q phải > 0'); pass=false; }
+    if(cat.flowMode!=='manual' && a.Q<=0){ checks.push('Năng suất lạnh Q phải > 0'); pass=false; }
     this.setDiag(pass, checks);
     const grid = document.getElementById('resultGridAdvpipe');
     if(!pass){ grid.innerHTML = `<div class="col-span-3 text-sm text-red-300">${checks.join('; ')}</div>`; document.getElementById('advpipeTableBody').innerHTML=''; return; }
@@ -3290,7 +3290,7 @@ App.ui = {
   },
 
   runCoolingCalc(){
-    this.setStatus('Đang tính công suất lạnh…');
+    this.setStatus('Đang tính năng suất lạnh…');
     const c = App.state.coolingLoad;
     const checks = []; let pass = true;
     if(c.flowValue<=0){ checks.push('Lưu lượng phải > 0'); pass=false; }
@@ -3322,7 +3322,7 @@ App.ui = {
         <div class="num-input text-lg text-slate-100 mt-0.5">${val}<span class="text-xs text-slate-500 ml-1">${unit}</span></div>
       </div>`;
     grid.innerHTML = [
-      card('Công suất lạnh (Q)', r.Q_kW.toFixed(2), 'kW'),
+      card('Năng suất lạnh (Q)', r.Q_kW.toFixed(2), 'kW'),
       card('Lưu lượng khối lượng', r.mdot_kgs.toFixed(4), 'kg/s'),
       card('Lưu lượng thể tích', r.Vflow_m3h.toFixed(2), 'm³/h'),
       card('ΔT', r.dT_K.toFixed(2), 'K'),
@@ -3442,7 +3442,7 @@ App.ui = {
         <div><div>${p.name}</div><div class="text-[11px] text-slate-500">${p.client||''}</div></div>
         <div class="flex gap-2">
           <button data-open="${p.id}" class="text-cyan-400 text-xs">Mở</button>
-          <button data-del="${p.id}" class="text-red-400 text-xs">Xoá</button>
+          <button data-del="${p.id}" class="text-red-400 text-xs">Xóa</button>
         </div>
       </div>`).join('') : '<div class="text-slate-500 text-sm">Chưa có dự án. Tạo mới để lưu thông số tính toán.</div>';
     this.icons();
@@ -3454,7 +3454,7 @@ App.ui = {
       if(p){ App.state.activeProjectId = p.id; App.state.inputs = p.inputs || App.state.inputs; App.ui.toast('Đã mở dự án: '+p.name); App.ui.showTab('calc'); }
     }));
     list.querySelectorAll('[data-del]').forEach(b=>b.addEventListener('click', async ()=>{
-      await App.db.deleteProject(b.dataset.del); App.ui.toast('Đã xoá dự án','amber'); App.ui.showTab('project');
+      await App.db.deleteProject(b.dataset.del); App.ui.toast('Đã xóa dự án','amber'); App.ui.showTab('project');
     }));
     document.getElementById('btnExportJson').addEventListener('click', ()=> DataIO.exportData(App.db.DATA_IO));
     document.getElementById('btnImportJson').addEventListener('click', ()=> DataIO.importData(App.db.DATA_IO));
@@ -3699,7 +3699,7 @@ App.ui = {
           </div>
         </details>
         <details class="mb-2 border border-slate-800 rounded-lg">
-          <summary class="cursor-pointer px-3 py-2 font-medium text-slate-200">Tuỳ chỉnh thông số kỹ thuật chuẩn</summary>
+          <summary class="cursor-pointer px-3 py-2 font-medium text-slate-200">Tùy chỉnh thông số kỹ thuật chuẩn</summary>
           <div class="px-3 pb-3 text-slate-400 space-y-1.5">
             <p>• Menu ⋯ → "Cài đặt" → mục "Thông số kỹ thuật chuẩn (M1-M7)": chỉnh trực tiếp k-value cách nhiệt, giới hạn vận tốc đường ống, điện trở suất, fill factor cáp... — thay đổi áp dụng ngay cho mọi tính toán sau đó.</p>
             <p>• Nút "Khôi phục mặc định" trả toàn bộ thông số trên về giá trị gốc ban đầu.</p>
@@ -3734,7 +3734,7 @@ App.ui = {
         <ul class="list-disc pl-5 space-y-1 text-slate-400">
           <li>Tính chất môi chất lạnh mặc định tra từ <b>bảng bão hòa CoolProp nhúng sẵn</b> (bước 2 K, sai số nội suy &lt;0,5%). Ngoài phạm vi bảng app mới dùng correlation xấp xỉ (sai số có thể &gt;10%) và báo rõ. Không thay thế bảng tra nhà sản xuất khi nghiệm thu.</li>
           <li>Giá trị blend refrigerant (R404A/R410A/R507A/R449A/R407C/R508B) là pseudo-property xấp xỉ.</li>
-          <li><b>Bảng khí hậu 63 tỉnh thành</b> dùng chung với các app khác (file climate-vn.js): M2 Cách nhiệt lấy nhiệt độ cao nhất TB tháng nóng nhất và độ ẩm tháng đó (QCVN 02:2022/BXD Bảng A.3, A.10); M6 Psychrometric lấy thông số ngoài trời điều hoà cấp II theo TCVN 5687:2010 Phụ lục B (15 địa phương đại diện, tỉnh khác lấy địa phương lân cận). 7 tỉnh không có trạm số liệu riêng mượn trạm lân cận, có ghi chú khi chọn.</li>
+          <li><b>Bảng khí hậu 63 tỉnh thành</b> dùng chung với các app khác (file climate-vn.js): M2 Cách nhiệt lấy nhiệt độ cao nhất TB tháng nóng nhất và độ ẩm tháng đó (QCVN 02:2022/BXD Bảng A.3, A.10); M6 Psychrometric lấy thông số ngoài trời điều hòa cấp II theo TCVN 5687:2010 Phụ lục B (15 địa phương đại diện, tỉnh khác lấy địa phương lân cận). 7 tỉnh không có trạm số liệu riêng mượn trạm lân cận, có ghi chú khi chọn.</li>
           <li>Mọi khoảng vận tốc/giới hạn kỹ thuật trong app là <b>guideline tham khảo</b> — cần đối chiếu tiêu chuẩn ngành cụ thể trước khi dùng cho hồ sơ thiết kế chính thức.</li>
         </ul>
       </div>
@@ -3778,7 +3778,7 @@ App.report = {
     Td_C:'Nhiệt độ đọng sương', tMin_mm:'Độ dày cách nhiệt tối thiểu', heatLoss:'Tổn thất nhiệt',
     heatLossUnit:'Đơn vị tổn thất nhiệt', Tsurf_C:'Nhiệt độ bề mặt', geometry:'Hình dạng',
     material:'Vật liệu', k_WmK:'Hệ số dẫn nhiệt k', formula:'Công thức áp dụng',
-    Q_total:'Tổng công suất lạnh', Q_wall:'Tải qua tường', Q_product:'Tải sản phẩm',
+    Q_total:'Tổng năng suất lạnh', Q_wall:'Tải qua tường', Q_product:'Tải sản phẩm',
     Q_infiltration:'Tải xâm nhập', Q_internal:'Tải nội bộ', Q_safety:'Dự phòng an toàn',
     current_A:'Dòng điện', voltage_V:'Điện áp', power_kW:'Công suất điện',
     voltageDropPct:'Sụt áp (%)', cableSize_mm2:'Tiết diện cáp', fillPct:'Độ đầy máng cáp',
