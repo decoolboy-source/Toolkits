@@ -2,7 +2,7 @@
 const CACHE_PREFIX = 'Toolkits-';
 // Tiền tố cũ của chính app này (trước khi đổi sang tên repo): vẫn dọn để không để lại cache rác.
 const LEGACY_CACHE_PREFIX = 'appthermoengine-';
-const CACHE_NAME = CACHE_PREFIX + 'v12';
+const CACHE_NAME = CACHE_PREFIX + 'v13';
 const APP_SHELL = [
   './AppThermoEngine.html',
   './manifest.webmanifest',
@@ -20,6 +20,7 @@ const APP_SHELL = [
   './assets/nasa-ui/fonts.css',
   './assets/nasa-ui/toolkits-theme.css',
   './assets/nasa-ui/nasa-ui.js',
+  './assets/climate-vn.js',
   './assets/nasa-ui/fonts/bvp-vi-400.woff2',
   './assets/nasa-ui/fonts/bvp-vi-600.woff2',
   './assets/nasa-ui/fonts/bvp-vi-700.woff2',

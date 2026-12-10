@@ -14,6 +14,7 @@
 <link href="./assets/nasa-ui/fonts.css" rel="stylesheet">
 <link href="./assets/nasa-ui/toolkits-theme.css" rel="stylesheet">
 <script src="./assets/nasa-ui/nasa-ui.js"></script>
+<script src="./assets/climate-vn.js"></script>
 <script src="./vendor/lucide.min.js"></script>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icons/icon-192.png" sizes="192x192" type="image/png">
@@ -1017,80 +1018,15 @@ App.data.velocityGuideline = {
 
 // k-value vật liệu cách nhiệt (W/m.K) — giá trị tham khảo phổ biến ASHRAE/nhà sản xuất,
 // CHƯA có CSV vật tư thật. Đệ nên cập nhật theo catalogue thực tế khi có.
-// Bảng dữ liệu khí hậu 63 tỉnh thành — trích xuất từ QCVN 02:2022/BXD Phụ lục A
-// (Bảng A.3 nhiệt độ cao nhất TB tháng, A.4 nhiệt độ thấp nhất TB tháng, A.10 độ ẩm TB tháng)
-// Ttx = nhiệt độ cao nhất trung bình tại THÁNG NÓNG NHẤT trong năm (°C)
-// Ttn = nhiệt độ thấp nhất trung bình trong năm (°C, tháng lạnh nhất)
-// RH  = độ ẩm tương đối trung bình tại THÁNG NÓNG NHẤT (%)
-// ⚠️ "Số liệu khí hậu tham chiếu theo QCVN 02:2022/BXD." 56/63 tỉnh có số liệu trực tiếp;
-// 7 tỉnh còn lại MƯỢN trạm lân cận (borrowedFrom), cùng cách mượn với CSHLCaculator (10/12/2026). Ghi chú cũ:
-// 3 tỉnh (Ninh Thuận/TP.HCM/Vĩnh Long) có toạ độ trạm nhưng THIẾU bảng trung bình tháng trong nguồn;
-// 4 tỉnh (Bắc Ninh/Bình Dương/Đồng Nai/Hậu Giang) không có trạm riêng trong Phụ lục A — note rõ trong từng dòng.
-App.data.climateVN = [
-  { province:'Lai Châu', station:'Tam Đường', Ttx:27.5, Ttn:10.1, RH:81.3, monthHot:5 },
-  { province:'Điện Biên', station:'Điện Biên', Ttx:31.7, Ttn:12.4, RH:82.2, monthHot:5, note:'Proxy: dùng trạm Điện Biên (Điện Biên Đông) cùng tỉnh, không phải TP. Điện Biên Phủ trực tiếp' },
-  { province:'Sơn La', station:'Sơn La', Ttx:30.6, Ttn:10.9, RH:77.8, monthHot:5 },
-  { province:'Hoà Bình', station:'Hoà Bình', Ttx:33.9, Ttn:14.0, RH:82.2, monthHot:6 },
-  { province:'Hà Giang', station:'Hà Giang', Ttx:32.8, Ttn:13.3, RH:85.7, monthHot:8 },
-  { province:'Lào Cai', station:'Phố Ràng', Ttx:33.1, Ttn:13.7, RH:85.2, monthHot:7, note:'Proxy: dùng trạm Phố Ràng (Bảo Yên) cùng tỉnh, không phải TP. Lào Cai trực tiếp' },
-  { province:'Yên Bái', station:'Yên Bái', Ttx:32.7, Ttn:13.6, RH:84.6, monthHot:6 },
-  { province:'Tuyên Quang', station:'Tuyên Quang', Ttx:33.1, Ttn:13.8, RH:81.8, monthHot:6 },
-  { province:'Bắc Kạn', station:'Bắc Kạn', Ttx:32.5, Ttn:12.2, RH:84.0, monthHot:6 },
-  { province:'Thái Nguyên', station:'Thái Nguyên', Ttx:32.8, Ttn:13.7, RH:82.3, monthHot:6 },
-  { province:'Phú Thọ', station:'Việt Trì', Ttx:33.0, Ttn:14.3, RH:81.9, monthHot:6 },
-  { province:'Vĩnh Phúc', station:'Vĩnh Yên', Ttx:33.3, Ttn:14.5, RH:80.7, monthHot:6 },
-  { province:'Cao Bằng', station:'Cao Bằng', Ttx:32.5, Ttn:10.9, RH:84.7, monthHot:7 },
-  { province:'Lạng Sơn', station:'Lạng Sơn', Ttx:31.7, Ttn:10.1, RH:84.2, monthHot:7 },
-  { province:'Bắc Giang', station:'Bắc Giang', Ttx:32.8, Ttn:13.6, RH:82.3, monthHot:6 },
-  { province:'Quảng Ninh', station:'Bãi Cháy', Ttx:31.7, Ttn:14.0, RH:83.6, monthHot:7 },
-  { province:'Hải Phòng', station:'Phù Liễn', Ttx:32.1, Ttn:14.2, RH:86.6, monthHot:7 },
-  { province:'Hà Nội', station:'Hà Nội', Ttx:33.4, Ttn:14.5, RH:80.0, monthHot:6 },
-  { province:'Hải Dương', station:'Hải Dương', Ttx:32.6, Ttn:14.0, RH:83.5, monthHot:6 },
-  { province:'Hưng Yên', station:'Hưng Yên', Ttx:32.8, Ttn:14.0, RH:83.1, monthHot:6 },
-  { province:'Nam Định', station:'Nam Định', Ttx:33.0, Ttn:14.4, RH:82.0, monthHot:6 },
-  { province:'Thái Bình', station:'Thái Bình', Ttx:32.5, Ttn:14.2, RH:83.5, monthHot:6 },
-  { province:'Hà Nam', station:'Hà Nam', Ttx:33.1, Ttn:14.3, RH:82.2, monthHot:6 },
-  { province:'Ninh Bình', station:'Ninh Bình', Ttx:32.9, Ttn:14.6, RH:82.4, monthHot:6 },
-  { province:'Thanh Hoá', station:'Thanh Hoá', Ttx:33.2, Ttn:15.1, RH:80.6, monthHot:6 },
-  { province:'Nghệ An', station:'Vinh', Ttx:34.3, Ttn:15.6, RH:73.7, monthHot:7 },
-  { province:'Hà Tĩnh', station:'Hà Tĩnh', Ttx:34.3, Ttn:15.7, RH:73.4, monthHot:7 },
-  { province:'Quảng Bình', station:'Đồng Hới', Ttx:34.0, Ttn:16.7, RH:72.2, monthHot:6 },
-  { province:'Quảng Trị', station:'Đông Hà', Ttx:34.8, Ttn:17.5, RH:72.6, monthHot:6 },
-  { province:'Thừa Thiên Huế', station:'Huế', Ttx:34.7, Ttn:17.5, RH:75.4, monthHot:6 },
-  { province:'Đà Nẵng', station:'Đà Nẵng', Ttx:34.5, Ttn:19.3, RH:76.4, monthHot:6 },
-  { province:'Quảng Nam', station:'Tam Kỳ', Ttx:34.4, Ttn:19.4, RH:78.1, monthHot:6 },
-  { province:'Quảng Ngãi', station:'Quảng Ngãi', Ttx:34.6, Ttn:19.4, RH:78.5, monthHot:6 },
-  { province:'Bình Định', station:'Quy Nhơn', Ttx:34.3, Ttn:21.2, RH:71.7, monthHot:7 },
-  { province:'Phú Yên', station:'Tuy Hoà', Ttx:34.5, Ttn:21.0, RH:73.9, monthHot:6 },
-  { province:'Khánh Hoà', station:'Nha Trang', Ttx:32.7, Ttn:21.4, RH:77.2, monthHot:6 },
-  { province:'Bình Thuận', station:'Phan Thiết', Ttx:32.6, Ttn:21.3, RH:79.8, monthHot:5 },
-  { province:'Kon Tum', station:'Kon Tum', Ttx:33.2, Ttn:15.6, RH:71.7, monthHot:4 },
-  { province:'Gia Lai', station:'Pleiku', Ttx:31.1, Ttn:14.0, RH:75.1, monthHot:4 },
-  { province:'Đắk Lắk', station:'Buôn Ma Thuột', Ttx:33.3, Ttn:17.5, RH:72.8, monthHot:4 },
-  { province:'Đắk Nông', station:'Đắk Nông', Ttx:31.9, Ttn:15.2, RH:75.7, monthHot:3 },
-  { province:'Lâm Đồng', station:'Đà Lạt', Ttx:25.3, Ttn:11.7, RH:83.3, monthHot:4 },
-  { province:'Bình Phước', station:'Phước Long', Ttx:34.5, Ttn:19.6, RH:74.7, monthHot:4 },
-  { province:'Tây Ninh', station:'Tây Ninh', Ttx:35.2, Ttn:21.3, RH:74.7, monthHot:4 },
-  { province:'Bà Rịa - Vũng Tàu', station:'Vũng Tàu', Ttx:32.4, Ttn:23.1, RH:79.1, monthHot:5 },
-  { province:'Long An', station:'Mộc Hoá', Ttx:34.8, Ttn:22.4, RH:77.1, monthHot:4 },
-  { province:'Tiền Giang', station:'Mỹ Tho', Ttx:33.6, Ttn:22.2, RH:78.0, monthHot:4 },
-  { province:'Đồng Tháp', station:'Cao Lãnh', Ttx:33.9, Ttn:22.2, RH:79.0, monthHot:4 },
-  { province:'Bến Tre', station:'Ba Tri', Ttx:32.8, Ttn:23.2, RH:82.7, monthHot:5 },
-  { province:'Trà Vinh', station:'Càng Long', Ttx:33.5, Ttn:22.6, RH:79.9, monthHot:4 },
-  { province:'An Giang', station:'Châu Đốc', Ttx:34.7, Ttn:22.6, RH:77.1, monthHot:4 },
-  { province:'Cần Thơ', station:'Cần Thơ', Ttx:33.9, Ttn:22.3, RH:78.2, monthHot:4 },
-  { province:'Sóc Trăng', station:'Sóc Trăng', Ttx:33.9, Ttn:22.2, RH:78.3, monthHot:4 },
-  { province:'Kiên Giang', station:'Rạch Giá', Ttx:33.5, Ttn:22.4, RH:78.2, monthHot:4 },
-  { province:'Bạc Liêu', station:'Bạc Liêu', Ttx:32.8, Ttn:22.5, RH:78.8, monthHot:4 },
-  { province:'Cà Mau', station:'Cà Mau', Ttx:33.4, Ttn:22.7, RH:78.2, monthHot:4 },
-  { province:'Ninh Thuận', station:'Nha Trang', Ttx:32.7, Ttn:21.4, RH:77.2, monthHot:6, borrowedFrom:'Khánh Hoà', note:'Mượn số liệu trạm Nha Trang (Khánh Hoà): QCVN 02:2022/BXD không có số liệu riêng cho Ninh Thuận; Nha Trang giáp Ninh Thuận, ven biển Nam Trung Bộ. Cùng trạm mượn với app Tải lạnh kho (CSHL).' },
-  { province:'TP. Hồ Chí Minh', station:'Vũng Tàu', Ttx:32.4, Ttn:23.1, RH:79.1, monthHot:5, borrowedFrom:'Bà Rịa - Vũng Tàu', note:'Mượn số liệu trạm Vũng Tàu (Bà Rịa - Vũng Tàu): QCVN 02:2022/BXD không có số liệu riêng cho TP. Hồ Chí Minh; Vũng Tàu cách TP.HCM ~95 km, cùng vùng Đông Nam Bộ. Cùng trạm mượn với app Tải lạnh kho (CSHL).' },
-  { province:'Vĩnh Long', station:'Càng Long', Ttx:33.5, Ttn:22.6, RH:79.9, monthHot:4, borrowedFrom:'Trà Vinh', note:'Mượn số liệu trạm Càng Long (Trà Vinh): QCVN 02:2022/BXD không có số liệu riêng cho Vĩnh Long; Càng Long (Trà Vinh) giáp Vĩnh Long, cùng vùng ĐBSCL. Cùng trạm mượn với app Tải lạnh kho (CSHL).' },
-  { province:'Bắc Ninh', station:'Bắc Giang', Ttx:32.8, Ttn:13.6, RH:82.3, monthHot:6, borrowedFrom:'Bắc Giang', note:'Mượn số liệu trạm Bắc Giang (Bắc Giang): QCVN 02:2022/BXD không có số liệu riêng cho Bắc Ninh; giáp Bắc Ninh, cùng vùng Đồng bằng Bắc Bộ. Cùng trạm mượn với app Tải lạnh kho (CSHL).' },
-  { province:'Bình Dương', station:'Vũng Tàu', Ttx:32.4, Ttn:23.1, RH:79.1, monthHot:5, borrowedFrom:'Bà Rịa - Vũng Tàu', note:'Mượn số liệu trạm Vũng Tàu (Bà Rịa - Vũng Tàu): QCVN 02:2022/BXD không có số liệu riêng cho Bình Dương; cùng vùng Đông Nam Bộ, không có trạm gần hơn trong QCVN. Cùng trạm mượn với app Tải lạnh kho (CSHL).' },
-  { province:'Đồng Nai', station:'Vũng Tàu', Ttx:32.4, Ttn:23.1, RH:79.1, monthHot:5, borrowedFrom:'Bà Rịa - Vũng Tàu', note:'Mượn số liệu trạm Vũng Tàu (Bà Rịa - Vũng Tàu): QCVN 02:2022/BXD không có số liệu riêng cho Đồng Nai; giáp Đồng Nai, cùng vùng Đông Nam Bộ. Cùng trạm mượn với app Tải lạnh kho (CSHL).' },
-  { province:'Hậu Giang', station:'Cần Thơ', Ttx:33.9, Ttn:22.3, RH:78.2, monthHot:4, borrowedFrom:'Cần Thơ', note:'Mượn số liệu trạm Cần Thơ (Cần Thơ): QCVN 02:2022/BXD không có số liệu riêng cho Hậu Giang; giáp Hậu Giang, cùng vùng ĐBSCL. Cùng trạm mượn với app Tải lạnh kho (CSHL).' }
-];
+// Khí hậu 63 tỉnh — lấy từ file dùng chung assets/climate-vn.js (QCVN 02:2022/BXD Phụ lục A + TCVN 5687:2010 Phụ lục B).
+// Ttx = nhiệt độ cao nhất TB tháng nóng nhất (Bảng A.3), RH = độ ẩm TB tháng đó (Bảng A.10) — dùng ở M2 Cách nhiệt
+//   (kiểm tra đọng sương: lấy độ ẩm tháng nóng ẩm, an toàn hơn độ ẩm đồng thời của thông số điều hoà).
+// Tdes/RHdes/Twb = thông số ngoài trời thiết kế điều hoà cấp II (m = 150 h/năm) TCVN 5687:2010 — dùng ở M6 Psychrometric.
+App.data.climateVN = (window.CLIMATE_VN ? window.CLIMATE_VN.PROVINCES : []).map(function(p){
+  var d = window.CLIMATE_VN.design(p.province, 'II');
+  return { province:p.province, station:p.station, Ttx:p.Ttx, RH:p.rhHot, monthHot:p.monthHot, Tdes:d.t, RHdes:d.rh, Twb:d.twb, tcvnRef:d.ref,
+    note: p.note ? (p.borrowedFrom ? 'Mượn trạm ' + p.borrowedFrom + ': ' : '') + p.note : null };
+});
 
 
 App.data.insulationMaterials = {
@@ -1908,7 +1844,7 @@ App.ui = {
         <h2 class="font-semibold flex items-center gap-2 mb-3"><i data-lucide="layers" width="16" class="text-cyan-400"></i> Cách nhiệt — Chống đọng sương</h2>
         <div class="text-xs text-amber-300/90 bg-amber-950/30 border border-amber-800 rounded-lg px-3 py-2 mb-3 flex items-start gap-1.5">
           <i data-lucide="alert-triangle" width="13" class="mt-0.5 shrink-0"></i>
-          <span>k-value vật liệu là giá trị tham khảo phổ biến (ASHRAE) — chưa có CSV vật tư thật. Số liệu khí hậu tham chiếu theo QCVN 02:2022/BXD.</span>
+          <span>k-value vật liệu là giá trị tham khảo phổ biến (ASHRAE) — chưa có CSV vật tư thật. Chọn tỉnh: Ta = nhiệt độ cao nhất TB tháng nóng nhất, RH = độ ẩm TB tháng đó (QCVN 02:2022/BXD).</span>
         </div>
         <div class="space-y-3">
           <div>
@@ -2337,7 +2273,7 @@ App.ui = {
         <h2 class="font-semibold flex items-center gap-2 mb-3"><i data-lucide="wind" width="16" class="text-cyan-400"></i> Psychrometric Calculator</h2>
         <div class="text-xs text-cyan-300/90 bg-cyan-950/30 border border-cyan-800 rounded-lg px-3 py-2 mb-3 flex items-start gap-1.5">
           <i data-lucide="check-circle-2" width="13" class="mt-0.5 shrink-0"></i>
-          <span>Dùng công thức ASHRAE Hyland-Wexler (chính xác cả vùng dưới 0°C) thay Magnus-Tetens. Số liệu khí hậu tham chiếu theo QCVN 02:2022/BXD.</span>
+          <span>Dùng công thức ASHRAE Hyland-Wexler (chính xác cả vùng dưới 0°C) thay Magnus-Tetens. Chọn tỉnh: Tdb/RH = thông số ngoài trời điều hoà cấp II (m = 150 h/năm) theo TCVN 5687:2010 Phụ lục B.</span>
         </div>
         <div class="space-y-3">
           <div>
@@ -2769,7 +2705,7 @@ App.ui = {
     $('insProvince').addEventListener('change', (e)=>{
       ins.province = e.target.value;
       const p = App.data.climateVN.find(x=>x.province===ins.province);
-      if(p && p.Ttx!==null){ ins.Ta = p.Ttx; ins.RH = p.RH; }
+      if(p){ ins.Ta = p.Ttx; ins.RH = p.RH; }
       this.showTab('calc');
     });
     document.querySelectorAll('.appBtn').forEach(b=>b.addEventListener('click', ()=>{
@@ -3137,7 +3073,7 @@ App.ui = {
     $('pyProvince').addEventListener('change', (e)=>{
       p.province = e.target.value;
       const x = App.data.climateVN.find(v=>v.province===p.province);
-      if(x && x.Ttx!==null){ p.Tdb = x.Ttx; p.RH = x.RH; }
+      if(x){ p.Tdb = x.Tdes; p.RH = x.RHdes; }
       this.showTab('calc');
     });
     $('pyTdb').addEventListener('input', (e)=>{ p.Tdb=parseFloat(e.target.value)||0; });
@@ -3798,7 +3734,7 @@ App.ui = {
         <ul class="list-disc pl-5 space-y-1 text-slate-400">
           <li>Tính chất môi chất lạnh mặc định tra từ <b>bảng bão hòa CoolProp nhúng sẵn</b> (bước 2 K, sai số nội suy &lt;0,5%). Ngoài phạm vi bảng app mới dùng correlation xấp xỉ (sai số có thể &gt;10%) và báo rõ. Không thay thế bảng tra nhà sản xuất khi nghiệm thu.</li>
           <li>Giá trị blend refrigerant (R404A/R410A/R507A/R449A/R407C/R508B) là pseudo-property xấp xỉ.</li>
-          <li><b>Bảng khí hậu 63 tỉnh thành (QCVN 02:2022/BXD)</b> đã tích hợp ở M2 (Cách nhiệt) và M6 (Psychrometric) — chọn tỉnh để tự điền Ta/RH (vẫn sửa tay được). 56/63 tỉnh có đủ số liệu trực tiếp từ Bảng A.3/A.4/A.10; 7 tỉnh (Ninh Thuận, TP.HCM, Vĩnh Long, Bắc Ninh, Bình Dương, Đồng Nai, Hậu Giang) không có số liệu riêng trong QCVN nên mượn trạm lân cận (cùng cách mượn với app Tải lạnh kho), có ghi chú khi chọn.</li>
+          <li><b>Bảng khí hậu 63 tỉnh thành</b> dùng chung với các app khác (file climate-vn.js): M2 Cách nhiệt lấy nhiệt độ cao nhất TB tháng nóng nhất và độ ẩm tháng đó (QCVN 02:2022/BXD Bảng A.3, A.10); M6 Psychrometric lấy thông số ngoài trời điều hoà cấp II theo TCVN 5687:2010 Phụ lục B (15 địa phương đại diện, tỉnh khác lấy địa phương lân cận). 7 tỉnh không có trạm số liệu riêng mượn trạm lân cận, có ghi chú khi chọn.</li>
           <li>Mọi khoảng vận tốc/giới hạn kỹ thuật trong app là <b>guideline tham khảo</b> — cần đối chiếu tiêu chuẩn ngành cụ thể trước khi dùng cho hồ sơ thiết kế chính thức.</li>
         </ul>
       </div>
