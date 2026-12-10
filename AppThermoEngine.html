@@ -313,6 +313,8 @@ window.__idbMigrateOnce = window.__idbMigrateOnce || function(oldName, newName){
 (function(){
   var KEY = 'Toolkits:thermoengine_disclaimer_dismissed_v1';
   var banner = document.getElementById('disclaimerBanner');
+  var bannerText = banner && banner.querySelector(':scope > span');
+  if (bannerText) bannerText.addEventListener('click', function(){ banner.classList.toggle('open'); });
   if(!banner) return;
   if(!localStorage.getItem(KEY)) banner.classList.remove('hidden');
   banner.classList.add('flex');
@@ -381,7 +383,7 @@ window.__idbMigrateOnce = window.__idbMigrateOnce || function(oldName, newName){
 <nav id="tabBarMobile" class="tk-bottom-bar md:hidden" aria-label="Điều hướng"></nav>
 
 <!-- ============ STATUS BAR ============ -->
-<div class="shrink-0 z-20 bg-panel-900 border-t border-slate-800 text-xs text-slate-400 px-3 md:px-5 py-1.5 flex items-center justify-between gap-3">
+<div class="shrink-0 z-20 bg-panel-900 border-t border-slate-800 text-xs text-slate-400 px-3 md:px-5 py-1.5 hidden md:flex items-center justify-between gap-3">
   <span id="statusText" class="flex items-center gap-1.5 shrink-0"><i data-lucide="circle-dot" width="12" class="text-emerald-400"></i> Ready</span>
   <span class="hidden md:inline text-slate-500 truncate text-center flex-1">Công cụ ước tính/tra cứu tham khảo — không thay thế tính toán, thẩm định hoặc bảng tra chính thức của nhà sản xuất/tiêu chuẩn.</span>
   <span class="hidden md:inline font-mono text-slate-600 shrink-0">Created by QuocDe · Ver 2606.23.01</span>
@@ -3868,20 +3870,19 @@ App.report = {
       date: document.getElementById('rpDate').value
     };
     const pass = App.state.diagnostics.pass;
-    const win = window.open('', '_blank');
-    win.document.write(`
+    // Lớp phủ xem báo cáo ngay trong app (nasa-ui.js), không mở tab mới.
+    NasaUI.showReport(`
       <html><head><title>Báo cáo tính toán</title>
       <style>body{font-family:Arial;padding:30px;color:#111} table{width:100%;border-collapse:collapse;margin-top:12px} td,th{border:1px solid #ccc;padding:6px;font-size:13px} .pass{color:green;font-weight:bold}</style>
       </head><body>
-      <h2>Báo cáo Tính toán Nhiệt động — AppThermoEngine</h2>
+      <h2>Báo cáo tra cứu tính chất nhiệt động</h2>
       <p>Khách hàng: ${meta.client||'—'} | Dự án: ${meta.project||'—'} | Địa chỉ: ${meta.address||'—'}</p>
-      <p>Người thực hiện: ${meta.author||'—'} | Ngày: ${meta.date||'—'} | Mộc: <span class="pass">${pass?'PASS':'CẦN KIỂM TRA LẠI'}</span></p>
+      <p>Người thực hiện: ${meta.author||'—'} | Ngày: ${meta.date||'—'} | Kiểm tra: <span class="pass">${pass?'PASS':'CẦN KIỂM TRA LẠI'}</span></p>
       <table><tr><th>Thông số</th><th>Giá trị</th></tr>
       ${Object.entries(r).filter(([k])=>typeof r[k]!=='object').map(([k,v])=>`<tr><td>${this.humanizeKey(k)}</td><td>${typeof v==='number'?v.toFixed(3):v}</td></tr>`).join('')}
       </table>
       <p style="font-size:11px;color:#666;margin-top:20px">Created by QuocDe · Ver 2606.23.01</p>
       </body></html>`);
-    win.document.close(); win.print();
   },
   exportCsv(){
     const r = this.pickResult();

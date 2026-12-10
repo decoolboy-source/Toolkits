@@ -86,11 +86,22 @@ html:root .nav-group{font-size:13px;letter-spacing:0}
 @media print{html:root{color-scheme:light !important}}
 
 /* Thanh tab dưới cố định trên điện thoại (CHUAN_UI_UX 2.4) */
-.tk-bottom-bar{display:flex;gap:2px;padding:4px calc(4px + env(safe-area-inset-right,0px)) calc(4px + env(safe-area-inset-bottom,0px)) calc(4px + env(safe-area-inset-left,0px));
+/* Thanh dưới chuẩn chung (giống .ui-bottombar của nasa-ui.css): viên icon 56×30, chữ 13px một dòng */
+.tk-bottom-bar{display:flex;gap:0;padding:6px calc(8px + env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) calc(8px + env(safe-area-inset-left,0px));
   background:var(--color-panel-900, Canvas);border-top:1px solid var(--color-slate-800, #d9e2ec);flex-shrink:0;z-index:25}
 @media (min-width:768px){.tk-bottom-bar{display:none}}
-.tk-bottom-tab{flex:1 1 0;min-width:0;min-height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
-  padding:6px 2px;border:0;border-top:2.5px solid transparent;border-radius:10px;background:none;color:var(--color-slate-400, #54657a);font:inherit;font-size:13px;font-weight:600;white-space:nowrap;cursor:pointer}
+.tk-bottom-tab{flex:1 1 0;min-width:0;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  padding:0 2px;border:0;border-radius:0;background:none;color:var(--color-slate-400, #54657a);font:inherit;font-size:13px;font-weight:600;line-height:1.2;white-space:nowrap;cursor:pointer}
 .tk-bottom-tab span{max-width:100%;overflow:hidden;text-overflow:ellipsis}
-.tk-bottom-tab svg{width:22px;height:22px}
-.tk-bottom-tab.active{color:var(--color-emerald-400);border-top-color:var(--color-emerald-400);background:color-mix(in srgb, var(--color-emerald-400) 10%, transparent)}
+.tk-bottom-tab svg{box-sizing:content-box;width:21px;height:21px;padding:4.5px 17.5px;border-radius:999px;transition:background .15s}
+.tk-bottom-tab.active{color:var(--color-slate-100, inherit);background:none}
+.tk-bottom-tab.active svg{color:var(--color-emerald-400);background:color-mix(in srgb, var(--color-emerald-400) 14%, transparent)}
+/* Điện thoại: chiều cao theo vùng nhìn thấy thật (100vh bị thanh địa chỉ trình duyệt che mất đáy),
+   ẩn thanh trạng thái máy tính nằm dưới thanh tab, thu gọn thông báo miễn trừ còn 2 dòng (chạm để mở). */
+@media (max-width:767px){
+  body{height:100vh;height:100dvh}
+  #disclaimerBanner > span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}
+  #disclaimerBanner.open > span{display:block}
+  #btnDismissDisclaimer{min-width:40px!important;min-height:40px!important;margin:-10px -8px -10px 0}
+  #toastWrap{bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+}
